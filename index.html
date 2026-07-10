@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字然乐园</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-frame" aria-label="字然乐园网页版">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">自然象形字启蒙</p>
+            <h1>字然乐园</h1>
+          </div>
+          <button class="icon-button" id="soundToggle" aria-label="声音开关">音</button>
+        </header>
+
+        <section id="view" class="view" aria-live="polite"></section>
+
+        <nav class="tabbar" aria-label="主导航">
+          <button class="tab active" data-route="home">首页</button>
+          <button class="tab" data-route="map">地图</button>
+          <button class="tab" data-route="pinyin">拼音</button>
+          <button class="tab" data-route="match">游戏</button>
+          <button class="tab" data-route="collection">图鉴</button>
+          <button class="tab" data-route="parent">家长</button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
