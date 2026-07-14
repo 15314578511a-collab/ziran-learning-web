@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8e7" />
+  <title>Foxy 英语魔法岛</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span class="cloud c1">☁</span><span class="cloud c2">☁</span><span class="spark s1">✦</span><span class="spark s2">✦</span></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">F</span><span>Foxy English</span></a>
+    <div class="stats"><span class="pill">⭐ <b id="stars">0</b></span><span class="pill">🏅 <b id="badges">0</b></span><button id="soundBtn" class="icon-btn" aria-label="声音开关">🔊</button></div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">🌈 4–7 岁英语启蒙冒险</span>
+        <h1>和 Foxy 一起<br><em>找回字母精灵！</em></h1>
+        <p>听一听、点一点、玩一玩。每次 5 分钟，在游戏里认识 26 个英文字母。</p>
+        <button class="primary" id="startBtn">开始今天的冒险 <span>→</span></button>
+        <div class="mini-proof"><span>✓ 无广告</span><span>✓ 无压力计时</span><span>✓ 温柔反馈</span></div>
+      </div>
+      <div class="hero-art" aria-label="小狐狸 Foxy 在魔法森林中">
+        <div class="sun">☀</div><div class="rainbow">🌈</div>
+        <div class="letter-orbit a">A</div><div class="letter-orbit b">b</div><div class="letter-orbit c">C</div>
+        <div class="fox"><span class="ear left"></span><span class="ear right"></span><span class="face">🦊</span><span class="wave">👋</span></div>
+        <div class="island"><span>🌳</span><span>🌼</span><span>🍄</span><span>🌿</span></div>
+        <div class="speech">Hi! 我是 Foxy！<br><b>Ready to play?</b></div>
+      </div>
+    </section>
+
+    <section class="journey" id="journey">
+      <div class="section-title"><div><span class="eyebrow">你的学习地图</span><h2>今天去哪里探险？</h2></div><div class="overall"><span>彩虹桥进度</span><div class="bar"><i id="progressBar"></i></div><b id="progressText">0 / 26</b></div></div>
+      <div class="path">
+        <article class="world active" data-action="learn"><div class="world-art yellow"><span>Aa</span><small>🍎</small></div><div class="world-copy"><span class="tag">第 1 站</span><h3>字母精灵学院</h3><p>认识 A–Z · 听字母发音</p><div class="card-progress"><i id="academyProgress"></i></div><button>进入学院 →</button></div></article>
+        <article class="world" data-action="bubble"><div class="world-art blue"><span>🫧</span><small>B</small></div><div class="world-copy"><span class="tag">小游戏</span><h3>字母泡泡派对</h3><p>听声音，找到正确字母</p><button>开始游戏 →</button></div></article>
+        <article class="world" data-action="match"><div class="world-art pink"><span>Aa</span><small>✨</small></div><div class="world-copy"><span class="tag">小游戏</span><h3>大小写找朋友</h3><p>帮大写字母找到小伙伴</p><button>开始配对 →</button></div></article>
+        <article class="world" data-action="train"><div class="world-art purple"><span>🚂</span><small>ABC</small></div><div class="world-copy"><span class="tag">闯关 01</span><h3>字母小火车</h3><p>按正确顺序接上车厢</p><button>发车啦 →</button></div></article>
+        <article class="world" data-action="picnic"><div class="world-art orange"><span>🧺</span><small>🍎</small></div><div class="world-copy"><span class="tag">闯关 02</span><h3>森林野餐会</h3><p>听单词，送来正确食物</p><button>准备野餐 →</button></div></article>
+        <article class="world treasure-world" data-action="treasure"><div class="world-art treasure"><span>🎁</span><small>⭐</small></div><div class="world-copy"><span class="tag">奖励关</span><h3>彩虹宝箱挑战</h3><p>连续答对 3 题，赢得超级奖励</p><button>打开宝箱 →</button></div></article>
+        <article class="world locked" id="animalCard" data-action="animals"><div class="lock">🔒</div><div class="world-art green"><span>🐘</span><small>🦁</small></div><div class="world-copy"><span class="tag">下一座岛</span><h3>魔法动物岛</h3><p id="animalHint">收集 5 个字母后开启</p><button>暂未解锁</button></div></article>
+      </div>
+    </section>
+
+    <section class="alphabet-section">
+      <div class="section-title"><div><span class="eyebrow">我的字母图鉴</span><h2>点一点，会说话的字母</h2></div><button class="ghost" id="resetBtn">重新开始</button></div>
+      <div class="alphabet" id="alphabet"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="关闭">×</button>
+      <div id="gameContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <footer><div class="footer-fox">🦊</div><b>每天一点点，英语大进步！</b><span>Made with ♥ for little explorers</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
